@@ -1,0 +1,5 @@
+mydata=read.csv("C:/Users/mazen/Desktop/University/M6 - Statistical Data Analysis/FinalExam/Q1.csv")
+head (mydata)
+t.test(mydata$Reading, mydata$Listening, alternative = 'greater',  paired = TRUE)
+t.test(mydata$Reading, mydata$Listening, alternative = "two.sided", paired = TRUE)
+wilcox.test(mydata$Reading, mydata$Listening, paired = TRUE, alternative = "two.sided")

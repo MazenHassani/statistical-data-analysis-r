@@ -1,0 +1,13 @@
+library(readxl)
+Class1 <- read_excel("C:/Leah/Harbor 2021/Final Lecutres Note/Class 1 example.xlsx")
+View(Class1)
+mean(Class1$TimeRec)
+median(Class1$TimeRec)
+sd(Class1$TimeRec)
+hist(Class1$TimeRec)
+hist(Class1$TimeRec,breaks=seq(0,36,6))
+min(Class1$TimeRec)
+max(Class1$TimeRec)
+
+stem(Class1$TimeRec)
+boxplot(Class1$TimeRec)

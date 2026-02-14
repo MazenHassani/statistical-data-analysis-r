@@ -1,0 +1,65 @@
+library(ggplot2)
+library(gridExtra)
+library(grid)
+### write.table(midwest, "f:/midwest.txt", sep="\t") ## for students
+
+head(midwest$percollege, 10)
+
+names(midwest)
+head(midwest)
+summary(midwest$percollege)
+
+
+p1 <- ggplot(midwest, aes(percollege)) + 
+  geom_histogram(fill = "white", color = "grey30")
+
+#### X ON LOG SCALE
+p2 <- ggplot(midwest, aes(percollege)) + 
+  geom_histogram(fill = "white", color = "grey30") +
+  scale_x_log10()
+
+grid.arrange(p1, p2, ncol = 2)
+
+## 
+## 	One Sample t-test
+t.test(midwest$percollege, mu = 32, alternative = "less")
+## 
+## 	One Sample t-test
+
+### Non- normality consern - normilize by LOG
+
+t.test(log(midwest$percollege), mu = log(32), alternative = "less")
+
+### non-parametric
+wilcox.test(midwest$percollege, mu = 32, alternative = "less")
+
+### TWO SAMPLES T-TEST COMPARE OH and MI
+twostates <-subset(midwest,state == "OH" | state == "MI") 
+
+
+ggplot(twostates, aes(state, percollege)) +
+  geom_boxplot()
+
+# Ohio summary stats
+OH<-subset(twostates,state=='OH')
+summary(OH$percollege)
+# Michigan summary stats
+MI<-subset(twostates,state=='MI')
+summary(MI$percollege)
+
+p1 <- ggplot(twostates, aes(percollege)) +
+  geom_histogram(fill = "white", color = "grey30") +
+  facet_wrap(~ state)
+
+p2 <- ggplot(twostates, aes(percollege)) +
+  geom_histogram(fill = "white", color = "grey30") +
+  facet_wrap(~ state) +
+  scale_x_log10()
+
+grid.arrange(p1, p2, nrow = 2)
+
+t.test(percollege ~ state, data = twostates)
+## Normalize
+t.test(log(percollege) ~ state, data = twostates)
+###Non-parametric
+wilcox.test(percollege ~ state, data = twostates)
